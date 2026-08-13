@@ -5,6 +5,22 @@ public class Main {
         int x = 10;
         int y = 20;
 
-        System.out.println(x + y);
+        System.out.println(longest("bbbccc"));
+    }
+
+    private static int longest(String s){
+        if(s.length() == 1) return 1;
+        int left = 0, right = 1;
+        int max = Integer.MIN_VALUE;
+        while(right < s.length()){
+            if(s.charAt(left) != s.charAt(right)){
+                left++;
+            }
+
+            max = Math.max(max, right - left+1);
+            right++;
+        }
+
+        return max;
     }
 }
